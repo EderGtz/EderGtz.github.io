@@ -4,15 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Static Site Generator (SSG)</title>
+    <meta name="description" content="Custom-built Python SSG with a node-based HTML engine (Composite Pattern), custom Markdown parsing (block-level + inline syntax), recursive directory generation, and 71 unit tests." />
+    <link rel="canonical" href="https://edergtz.github.io/projects/ssg/" />
+    <meta property="og:title" content="Static Site Generator (SSG)" />
+    <meta property="og:image" content="" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Static Site Generator (SSG)" />
+    <meta name="twitter:description" content="Custom-built Python SSG with a node-based HTML engine (Composite Pattern), custom Markdown parsing (block-level + inline syntax), recursive directory generation, and 71 unit tests." />
+    <meta name="twitter:image" content="" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link href="/index.css" rel="stylesheet" />
   </head>
   <body>
     <nav>
-      <a href="/">Home</a>
-      <a href="/projects">Projects</a>
-      <a href="/contact">Contact</a>
+      <div class="nav-left">
+        <a href="/">Home</a>
+        <a href="/projects">Projects</a>
+        <a href="/experience">Experience</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nav-right">
+        <a href="https://github.com/EderGtz">GitHub</a>
+        <a href="/resume/Eder_Gutierrez_Resume.pdf">Resume</a>
+      </div>
     </nav>
-    <main><div><h1>Static Site Generator (SSG)</h1><p><a href="/">< Back Home</a></p><p><a href="/projects">< Projects</a></p><p>A custom-built static site generator written in Python from scratch. No third-party SSG libraries. Built to deeply understand how tools like Jekyll, Hugo, and Gatsby work under the hood.</p><h2>Overview</h2><p>SSG is a pure-Python static site generator that transforms a directory of Markdown files and static assets into a complete HTML website. The entire engine — from the internal node representation to the Markdown parsing logic — was built from the ground up as a learning project for the Boot.dev backend course.</p><h2>Pipeline</h2><p>The engine follows a linear data transformation pipeline with strict separation of concerns:</p><pre><code>Markdown Files
+    <main><section class="slot default"><div><h1>Static Site Generator (SSG)</h1><p><a href="/">< Back Home</a></p><p><a href="/projects">< Projects</a></p><p>A custom-built static site generator written in Python from scratch. No third-party SSG libraries. Built to deeply understand how tools like Jekyll, Hugo, and Gatsby work under the hood.</p><h2>Overview</h2><p>SSG is a pure-Python static site generator that transforms a directory of Markdown files and static assets into a complete HTML website. The entire engine — from the internal node representation to the Markdown parsing logic — was built from the ground up as a learning project for the Boot.dev backend course.</p><h2>Pipeline</h2><p>The engine follows a linear data transformation pipeline with strict separation of concerns:</p><pre><code>Markdown Files
       |
       v
 Block Parser (md_blocks.py)
@@ -61,10 +78,15 @@ docs/ (output)
 ├── template.html               # HTML template with {{ Title }} / {{ Content }}
 ├── docs/                       # generated output (git-ignored)
 └── main.sh / build.sh          # shell wrappers to run the generator
-</code></pre><h2>Testing</h2><p>The project includes <b>71 unit tests</b> built with Python's <code>unittest</code> framework, covering:</p><ul><li>HTML node rendering (LeafNode, ParentNode, nested trees)</li><li>TextNode conversion and equality</li><li>Markdown block classification</li><li>Inline Markdown parsing (bold, italic, code, links, images)</li><li>End-to-end Markdown-to-HTML conversion</li></ul><p>Tests ensure parsing accuracy and edge-case handling across the entire pipeline.</p><h2>Technical Concepts Applied</h2><ul><li><b>Composite Pattern</b> — recursive HTML tree rendering via node hierarchy</li><li><b>Regex (Regular Expressions)</b> — advanced pattern matching for Markdown syntax</li><li><b>Recursion</b> — depth-first directory traversal and HTML tree generation</li><li><b>Separation of Concerns</b> — intermediate TextNode representation decouples parsing from rendering</li><li><b>Object-Oriented + Functional</b> — OOP for node structures, functional style for transformation pipelines</li></ul><h2>Usage</h2><p>Build the site from <code>content/</code> to <code>docs/</code>:</p><pre><code>python3 src/main.py
-</code></pre><p>Or use the shell wrapper:</p><pre><code>./main.sh
-</code></pre><p>Serve the output locally:</p><pre><code>cd docs && python3 -m http.server 8888
-</code></pre><p>The generator accepts an optional basepath argument for deploying to subdirectories:</p><pre><code>python3 src/main.py /my-site/
-</code></pre><h2>Repository</h2><p><a href="https://github.com/EderGtz/Static-Site-Generator-in-Python">github.com/EderGtz/SSG</a></p></div></main>
+</code></pre><h2>Testing</h2><p>The project includes <b>71 unit tests</b> built with Python's <code>unittest</code> framework, covering:</p><ul><li>HTML node rendering (LeafNode, ParentNode, nested trees)</li><li>TextNode conversion and equality</li><li>Markdown block classification</li><li>Inline Markdown parsing (bold, italic, code, links, images)</li><li>End-to-end Markdown-to-HTML conversion</li></ul><p>Tests ensure parsing accuracy and edge-case handling across the entire pipeline.</p><h2>Technical Concepts Applied</h2><ul><li><b>Composite Pattern</b> — recursive HTML tree rendering via node hierarchy</li><li><b>Regex (Regular Expressions)</b> — advanced pattern matching for Markdown syntax</li><li><b>Recursion</b> — depth-first directory traversal and HTML tree generation</li><li><b>Separation of Concerns</b> — intermediate TextNode representation decouples parsing from rendering</li><li><b>Object-Oriented + Functional</b> — OOP for node structures, functional style for transformation pipelines</li></ul><h2>Usage</h2><p>Build the site from <code>content/</code> to <code>docs/</code>:</p><pre><code>ash
+python3 src/main.py
+</code></pre><p>Or use the shell wrapper:</p><pre><code>ash
+./main.sh
+</code></pre><p>Serve the output locally:</p><pre><code>ash
+cd docs && python3 -m http.server 8888
+</code></pre><p>The generator accepts an optional basepath argument for deploying to subdirectories:</p><pre><code>ash
+python3 src/main.py /my-site/
+</code></pre><h2>Repository</h2><p><a href="https://github.com/EderGtz/Static-Site-Generator-in-Python">github.com/EderGtz/SSG</a></p><p>This portfolio is generated with the same SSG.</p></div></section>
+</main>
   </body>
 </html>
