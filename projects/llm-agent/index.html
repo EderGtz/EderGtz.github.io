@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>LLM Code Agent CLI</title>
-    <meta name="description" content="Backend engineer building event-driven systems, integrations, and data-intensive applications." />
+    <meta name="description" content="CLI agent leveraging Gemini's function-calling API to autonomously read, write, and execute files on a local filesystem — an experimental CLI coding agent." />
     <link rel="canonical" href="https://edergtz.github.io/projects/llm-agent/" />
     <meta property="og:title" content="LLM Code Agent CLI" />
     <meta property="og:image" content="" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="LLM Code Agent CLI" />
-    <meta name="twitter:description" content="Backend engineer building event-driven systems, integrations, and data-intensive applications." />
+    <meta name="twitter:description" content="CLI agent leveraging Gemini's function-calling API to autonomously read, write, and execute files on a local filesystem — an experimental CLI coding agent." />
     <meta name="twitter:image" content="" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link href="/index.css" rel="stylesheet" />
@@ -29,7 +29,7 @@
         <a href="/resume/Eder_Gutierrez_Resume.pdf">Resume</a>
       </div>
     </nav>
-    <main><section class="slot default"><div><p>description: CLI agent leveraging Gemini's function-calling API to autonomously read, write, and execute files on a local filesystem — an experimental CLI coding agent.</p><hr /><h1>LLM Code Agent CLI</h1><p><a href="/">< Back Home</a></p><p><a href="/projects">< Projects</a></p><p>A command-line agent that leverages Google's Gemini model with function-calling capabilities to autonomously read, write, and execute files on a local filesystem — an experimental CLI coding agent.</p><h2>Overview</h2><p>LLM-Agent is a CLI-based autonomous agent that bridges the gap between large language models and real filesystem operations. It uses Gemini's function-calling (tool-use) API to let the model decide which actions to take — reading files, writing code, running shell commands — within a sandboxed working directory.</p><p>The agent operates in an iterative loop: it receives a task, calls Gemini's API to select a tool, executes the tool in the sandbox, feeds the result back, and repeats until the model signals completion or an iteration cap is reached.</p><h2>Architecture</h2><p>The agent operates in an iterative loop:</p><pre><code>User Prompt
+    <main><section class="slot default"><div><h1>LLM Code Agent CLI</h1><p><a href="/">< Back Home</a></p><p><a href="/projects">< Projects</a></p><p>A command-line agent that leverages Google's Gemini model with function-calling capabilities to autonomously read, write, and execute files on a local filesystem — an experimental CLI coding agent.</p><h2>Overview</h2><p>LLM-Agent is a CLI-based autonomous agent that bridges the gap between large language models and real filesystem operations. It uses Gemini's function-calling (tool-use) API to let the model decide which actions to take — reading files, writing code, running shell commands — within a sandboxed working directory.</p><p>The agent operates in an iterative loop: it receives a task, calls Gemini's API to select a tool, executes the tool in the sandbox, feeds the result back, and repeats until the model signals completion or an iteration cap is reached.</p><h2>Architecture</h2><p>The agent operates in an iterative loop:</p><pre><code>User Prompt
     |
     v
 +-----------------------+
